@@ -1,56 +1,76 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Student Task Manager</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <header>
-        <h1>Student Task Manager</h1>
-        <p>Organize your university tasks</p>
-    </header>
+<header>
+    <h1>Student Task Manager</h1>
+    <p>Organize your university tasks</p>
+</header>
 
-    <main class="container">
+<main class="container">
 
-        <section class="task-form">
-            <h2>Add New Task</h2>
+    <section class="task-form">
+        <h2>Add New Task</h2>
 
-            <form id="taskForm">
+        <form id="taskForm">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter task name"
+                required
+            >
 
-                <input
-                    type="text"
-                    id="taskInput"
-                    placeholder="Enter your task"
-                    required
-                >
+            <select id="categoryInput">
+                <option value="Assignment">Assignment</option>
+                <option value="Project">Project</option>
+                <option value="Exam">Exam</option>
+                <option value="Personal">Personal</option>
+            </select>
 
-                <button type="submit">Add Task</button>
+            <select id="priorityInput">
+                <option value="High">High Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
 
-            </form>
-        </section>
+            <input type="date" id="deadlineInput" required>
 
-        <section class="task-section">
+            <button type="submit">Add Task</button>
+        </form>
+    </section>
 
-            <h2>My Tasks</h2>
+    <section class="task-section">
+        <h2>My Tasks</h2>
 
-            <div class="task-count">
-                <span id="totalTasks">Total: 0</span>
-                <span id="completedTasks">Completed: 0</span>
-            </div>
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search tasks..."
+        >
 
-            <ul id="taskList"></ul>
+        <select id="filterInput">
+            <option value="All">All Tasks</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+        </select>
 
-        </section>
+        <div class="task-count">
+            <span id="totalTasks">Total: 0</span>
+            <span id="completedTasks">Completed: 0</span>
+        </div>
 
-    </main>
+        <ul id="taskList"></ul>
+    </section>
 
-    <script src="js/app.js"></script>
+</main>
 
+<script src="js/app.js"></script>
 </body>
 </html>

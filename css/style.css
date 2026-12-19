@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -8,6 +9,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f3f4f6;
     color: #1f2937;
+    line-height: 1.6;
 }
 
 header {
@@ -18,12 +20,17 @@ header {
 }
 
 header h1 {
-    margin-bottom: 10px;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #ddd6fe;
 }
 
 .container {
     width: 90%;
-    max-width: 800px;
+    max-width: 900px;
     margin: 35px auto;
 }
 
@@ -33,30 +40,34 @@ header h1 {
     padding: 25px;
     margin-bottom: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px #00000010;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
 }
 
 h2 {
     margin-bottom: 20px;
+    color: #312e81;
 }
 
 form {
-    display: flex;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
     gap: 10px;
 }
 
-input {
-    flex: 1;
-    padding: 13px;
+input,
+select {
+    width: 100%;
+    padding: 12px;
     border: 1px solid #d1d5db;
     border-radius: 6px;
+    font-size: 14px;
 }
 
 button {
     border: none;
     background: #4f46e5;
     color: white;
-    padding: 12px 18px;
+    padding: 12px 16px;
     border-radius: 6px;
     cursor: pointer;
 }
@@ -68,21 +79,39 @@ button:hover {
 .task-count {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 20px;
+    margin: 20px 0;
     color: #4b5563;
 }
 
-li {
+#searchInput {
+    margin-bottom: 12px;
+}
+
+#filterInput {
+    margin-bottom: 12px;
+}
+
+#taskList {
+    list-style: none;
+}
+
+#taskList li {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    padding: 13px;
+    padding: 15px 5px;
     border-bottom: 1px solid #e5e7eb;
 }
 
-li span {
+.task-details {
+    display: flex;
+    flex-direction: column;
     flex: 1;
+}
+
+.task-details small {
+    color: #6b7280;
 }
 
 .completed {
@@ -98,8 +127,26 @@ li span {
     background: #991b1b;
 }
 
+@media (max-width: 750px) {
+    form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    form button {
+        grid-column: span 2;
+    }
+}
+
 @media (max-width: 500px) {
     form {
-        flex-direction: column;
+        grid-template-columns: 1fr;
+    }
+
+    form button {
+        grid-column: auto;
+    }
+
+    #taskList li {
+        flex-wrap: wrap;
     }
 }
